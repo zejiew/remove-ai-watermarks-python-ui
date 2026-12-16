@@ -1,0 +1,88 @@
+{
+  "model_id": "wiltodelta/raiw-text-rewriter-9b",
+  "checkpoint_tag": "qwen35-9b-v9-dpo",
+  "base_model": "Qwen/Qwen3.5-9B",
+  "warm_start_from": "qwen35-9b-v8-dpo",
+  "license": "apache-2.0",
+  "dtype": "bfloat16",
+  "languages": ["en", "ru", "de", "fr", "es", "pt", "zh", "ja", "ko"],
+  "quantized_repos": {
+    "gguf": "wiltodelta/raiw-text-rewriter-9b-GGUF",
+    "mlx_4bit": "wiltodelta/raiw-text-rewriter-9b-mlx-4bit",
+    "compact_4b": "wiltodelta/raiw-text-rewriter-4b"
+  },
+  "training": {
+    "sft_pairs_train": 13665,
+    "sft_pairs_valid": 736,
+    "sft_pairs_test": 734,
+    "sft_domains": 35,
+    "sft_languages": 9,
+    "sft_lora_r": 64,
+    "sft_completion_only_loss": true,
+    "sft_max_seq_length": 4096,
+    "dpo_lang": "en",
+    "dpo_prompts_en": 1500,
+    "dpo_prompts_non_en_fact_only": 500,
+    "dpo_beta": 0.08,
+    "dpo_max_new_tokens": 2000,
+    "dpo_trigram_jaccard_max": 0.55,
+    "dpo_llm_fact_judge": "gpt-4.1-mini",
+    "teachers": [
+      "gpt-4o-mini",
+      "gpt-4.1-mini",
+      "gemini-3.1-flash-lite-preview"
+    ]
+  },
+  "evaluation_1shot_v6_115_35domain_9lang": {
+    "total": 115,
+    "strict_llm_fact_pass_count": 108,
+    "strict_llm_fact_pass_rate": 0.939,
+    "num_exact_count": 113,
+    "num_exact_rate": 0.983,
+    "surrogate_mean_calibrated_stack": 0.3755,
+    "by_language": {
+      "en": {"n": 52, "llm_pass": 50, "num_exact": 51},
+      "ru": {"n": 10, "llm_pass": 10, "num_exact": 10},
+      "ja": {"n": 8, "llm_pass": 8, "num_exact": 8},
+      "ko": {"n": 4, "llm_pass": 4, "num_exact": 4},
+      "es": {"n": 12, "llm_pass": 11, "num_exact": 12},
+      "pt": {"n": 11, "llm_pass": 10, "num_exact": 11},
+      "de": {"n": 7, "llm_pass": 6, "num_exact": 6},
+      "fr": {"n": 7, "llm_pass": 6, "num_exact": 7},
+      "zh": {"n": 4, "llm_pass": 3, "num_exact": 4}
+    }
+  },
+  "evaluation_1shot_gptzero_v6_12domain_en": {
+    "human_count": 21,
+    "total": 22,
+    "human_rate": 0.955,
+    "mixed_count": 0,
+    "ai_count": 1,
+    "mean_ai_prob": 0.0727,
+    "median_ai_prob": 0.0001
+  },
+  "evaluation_1shot_v9_180_9lang": {
+    "total": 180,
+    "num_exact_count": 177,
+    "num_exact_rate": 0.983,
+    "md_ok_count": 174,
+    "md_ok_rate": 0.967
+  },
+  "evaluation_1shot_gptzero_v9_24_modern_real_world": {
+    "human_count": 16,
+    "mixed_count": 1,
+    "ai_count": 7,
+    "total": 24,
+    "human_rate": 0.667,
+    "mean_ai_prob": 0.320
+  },
+  "compact_4b_reference_v6": {
+    "model_id": "wiltodelta/raiw-text-rewriter-4b",
+    "checkpoint_tag": "qwen35-4b-v6-dpo",
+    "strict_llm_fact_pass_rate": 0.904,
+    "num_exact_rate": 0.974,
+    "gptzero_human_rate": 0.917,
+    "gptzero_ai_count": 0,
+    "gptzero_median_ai_prob": 0.0005
+  }
+}
